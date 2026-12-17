@@ -5,7 +5,14 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFonts, Shrikhand_400Regular } from '@expo-google-fonts/shrikhand';
 import { SpaceGrotesk_500Medium, SpaceGrotesk_700Bold } from '@expo-google-fonts/space-grotesk';
-import { BookmarkSimple, Bus, Crosshair, MagnifyingGlass, PencilSimple, TrainSimple, Trash } from 'phosphor-react-native';
+// one file per icon: the package index bundles all ~1500 icons (web bundle 6.5 MB, this way 0.8 MB)
+import { BookmarkSimple } from 'phosphor-react-native/src/icons/BookmarkSimple';
+import { Bus } from 'phosphor-react-native/src/icons/Bus';
+import { Crosshair } from 'phosphor-react-native/src/icons/Crosshair';
+import { MagnifyingGlass } from 'phosphor-react-native/src/icons/MagnifyingGlass';
+import { PencilSimple } from 'phosphor-react-native/src/icons/PencilSimple';
+import { TrainSimple } from 'phosphor-react-native/src/icons/TrainSimple';
+import { Trash } from 'phosphor-react-native/src/icons/Trash';
 import { Btn, C, CARD_COLORS, GAP, IconBtn, base } from './ui';
 import MrtPage from './MrtPage';
 

@@ -1,8 +1,12 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Asset } from 'expo-asset';
 import Svg, { Circle, Defs, Image as SvgImage, Mask, Path, Rect } from 'react-native-svg';
-import { ArrowRight, MagnifyingGlassMinus, MagnifyingGlassPlus, X } from 'phosphor-react-native';
+// one file per icon: the package index bundles all ~1500 icons (web bundle 6.5 MB, this way 0.8 MB)
+import { ArrowRight } from 'phosphor-react-native/src/icons/ArrowRight';
+import { MagnifyingGlassMinus } from 'phosphor-react-native/src/icons/MagnifyingGlassMinus';
+import { MagnifyingGlassPlus } from 'phosphor-react-native/src/icons/MagnifyingGlassPlus';
+import { X } from 'phosphor-react-native/src/icons/X';
 import { Btn, C, CARD_COLORS, IconBtn, base, outline } from './ui';
 import { EDGES, LINES, MAP_IMAGE, STATIONS } from './mrt';
 import { TRANSFER_MIN, fareCents, findRoute } from './route';
@@ -100,8 +104,10 @@ function Stat({ color, big, small }) {
 
 // LTA's system map as the base. On a trip, a grey copy sits underneath and the colour map shows
 // only along the route (an SVG mask), with a dot in the line's colour on every station of the trip.
-const MAP_URI = Asset.fromModule(require('./assets/system-map.png')).uri;
-const GREY_URI = Asset.fromModule(require('./assets/system-map-grey.png')).uri;
+// the web wants a URL; in an Android release build that URL is a bare resource name, so pass the module
+const mapSrc = (mod) => (Platform.OS === 'web' ? Asset.fromModule(mod).uri : mod);
+const MAP_URI = mapSrc(require('./assets/system-map.png'));
+const GREY_URI = mapSrc(require('./assets/system-map-grey.png'));
 const LABELS_FROM = 1100; // map width (px) from which the map's station names are readable
 const MAX_W = 3200; // biggest zoom, a little over the image's own 2600px
 const ROUTE_W = 12; // map units; width of the colour band revealed along the route
