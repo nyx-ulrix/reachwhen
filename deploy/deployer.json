@@ -1,0 +1,14 @@
+{
+  "name": "reachwhen",
+  "existing_deployment": "bus-when-p4ciue",
+  "type": "static",
+  "build": "npm ci && npm run build",
+  "build_output": "dist",
+  "spa_fallback": "index.html",
+  "start": null,
+  "port_env": "PORT",
+  "health": "/index.html",
+  "byo_keys": [],
+  "env_needed": {},
+  "notes": "Already live on Deployer as project \"Bus When\" (bus-when-p4ciue) at reachwhen.liewjiaen.com: apply on-demand rules to that project, do not create a new one. Expo web export (output: single) to dist/, public/ (manifest.json, sw.js, icons) is copied in. Fully static: the visitor's browser calls data.busrouter.sg and arrivelah2.busrouter.sg directly, no server-side code, no API keys, no AI calls. Page state lives in the URL hash (#mrt), so no rewrites are strictly needed beyond / -> index.html."
+}
