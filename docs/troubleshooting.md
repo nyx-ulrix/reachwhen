@@ -40,7 +40,7 @@ Something (a static server, an Explorer window) is holding `dist/` open. Stop it
 Harmless: `route.js` uses ES module syntax in a package without `"type": "module"` (Metro needs it that way).
 
 **Android build on Windows fails with `ninja: error: mkdir(...): No such file or directory`.**
-The native build paths go past Windows' 260-character limit when the repo sits deep in your folders. Copy or clone the project to a short path such as `C:\rw` and build there. A `subst` drive doesn't work, because Gradle's settings script resolves Node packages to their real paths.
+The native build paths go past Windows' 260-character limit when the repo sits deep in your folders. Copy or clone the project to a short path such as `C:\rw` and build there.
 
 **The APK crashes at once on an emulator with `couldn't find DSO to load: libreactnative.so`.**
 It was built for arm64 only and the emulator is x86_64. Build with `-PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64` (the release APK already includes all three).
